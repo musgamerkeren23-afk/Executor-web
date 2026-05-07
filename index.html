@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EXECUTOR OFFICIAL</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+<style>
+body{
+  background:#050000;
+  color:#fff;
+  font-family:'Share Tech Mono',monospace;
+  margin:0;
+}
+
+/* GLITCH BG */
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background:repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.4) 2px,
+    rgba(0,0,0,0.4) 4px
+  );
+  pointer-events:none;
+}
+
+/* NAV */
+nav{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  padding:15px;
+  border-bottom:1px solid #2a0000;
+}
+
+.tab{
+  padding:10px 20px;
+  border:1px solid #2a0000;
+  background:transparent;
+  color:#777;
+  cursor:pointer;
+  font-family:'Orbitron';
+  letter-spacing:2px;
+}
+
+.tab.active{
+  color:#fff;
+  border-color:red;
+  box-shadow:0 0 10px red;
+}
+
+/* PAGE */
+.page{
+  display:none;
+  padding:20px;
+}
+
+.page.active{
+  display:block;
+}
+
+/* TITLE */
+.title{
+  text-align:center;
+  font-family:'Orbitron';
+  font-size:2rem;
+  color:red;
+  text-shadow:0 0 10px red;
+  margin-bottom:20px;
+}
+
+/* CARD */
+.card{
+  background:#0a0000;
+  border:1px solid #300000;
+  border-radius:10px;
+  padding:20px;
+  box-shadow:0 0 20px rgba(255,0,0,0.2);
+}
+
+/* CODE BOX */
+.code{
+  background:#000;
+  padding:15px;
+  border-radius:8px;
+  color:#0f0;
+  font-size:0.8rem;
+  overflow-x:auto;
+  margin-bottom:15px;
+}
+
+/* BUTTON */
+.copy-btn{
+  width:100%;
+  padding:12px;
+  border:1px solid red;
+  background:transparent;
+  color:red;
+  cursor:pointer;
+  font-family:'Orbitron';
+  letter-spacing:2px;
+  transition:0.2s;
+}
+
+.copy-btn:hover{
+  background:red;
+  color:#000;
+  box-shadow:0 0 15px red;
+}
+
+/* COMING SOON */
+.coming{
+  text-align:center;
+  margin-top:100px;
+  font-size:1.2rem;
+  color:#555;
+  font-family:'Orbitron';
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<button class="tab active" onclick="showTab('exec',this)">💀 EXECUTOR</button>
+<button class="tab" onclick="showTab('soon',this)">🩸 OTHER</button>
+</nav>
+
+<!-- TAB 1 -->
+<div class="page active" id="exec">
+
+<div class="title">💀 EXECUTOR OFFICIAL 🩸</div>
+
+<div class="card">
+<h3>executor official</h3>
+
+<div class="code" id="codeBox">
+loadstring(game:HttpGet("https://raw.githubusercontent.com/musgamerkeren23-afk/Executor-H4ll0-Hub/refs/heads/main/executor.lua"))()
+</div>
+
+<button class="copy-btn" onclick="copyCode()">📋 COPY</button>
+
+</div>
+
+</div>
+
+<!-- TAB 2 -->
+<div class="page" id="soon">
+<div class="coming">🩸 Coming Soon 💀</div>
+</div>
+
+<script>
+function showTab(id,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function copyCode(){
+  const text = document.getElementById("codeBox").innerText;
+  navigator.clipboard.writeText(text);
+
+  alert("Copied! 💀");
+}
+</script>
+
+</body>
+</html>
